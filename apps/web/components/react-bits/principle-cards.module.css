@@ -1,0 +1,145 @@
+.section {
+  margin-top: clamp(5rem, 10vw, 8.5rem);
+}
+
+.heading {
+  max-width: 740px;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: #081727;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.1rem, 4.2vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  perspective: 1100px;
+}
+
+.cardWrap {
+  min-width: 0;
+}
+
+.card {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #d5e0e9;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(8 23 39 / 6%);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: radial-gradient(340px circle at var(--pointer-x) var(--pointer-y), rgb(255 255 255 / 25%), transparent 55%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.card:hover {
+  border-color: #81b9ea;
+  box-shadow: 0 22px 48px rgb(8 23 39 / 13%);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.image {
+  position: relative;
+  aspect-ratio: 1.62;
+  overflow: hidden;
+  background: #d5e0e9;
+}
+
+.image img {
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.card:hover .image img {
+  transform: scale(1.04);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+.copy h4 {
+  margin: 0;
+  color: #1268bf;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.copy p {
+  margin: 0.7rem 0 0;
+  color: #3e5061;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardWrap:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cardWrap:last-child .image {
+    aspect-ratio: 2.1;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    margin-top: 5rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .cardWrap:last-child {
+    grid-column: auto;
+  }
+
+  .cardWrap:last-child .image,
+  .image {
+    aspect-ratio: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image img,
+  .card::after {
+    transition: none;
+  }
+}

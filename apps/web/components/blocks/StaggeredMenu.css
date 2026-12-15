@@ -1,0 +1,374 @@
+.sky-staggered-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--font-body), Arial, sans-serif;
+}
+
+.sky-staggered-menu .staggered-menu-header {
+  position: absolute;
+  inset: 12px 3% auto;
+  z-index: 20;
+  display: flex;
+  width: 94%;
+  min-height: 60px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 0 14px;
+  background: transparent;
+  pointer-events: none;
+  transition:
+    background-color 0.45s cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 0.45s cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-radius 0.45s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.sky-staggered-menu .staggered-menu-header > * {
+  pointer-events: auto;
+}
+
+.sky-staggered-menu[data-condensed] .staggered-menu-header {
+  border-color: #d8dae0;
+  border-radius: 50px;
+  background-color: #fff;
+}
+
+.sky-staggered-menu[data-open] .staggered-menu-header {
+  border-color: transparent;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.sky-sm-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #fff;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.105em;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.sky-sm-logo small {
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.27em;
+}
+
+.sky-staggered-menu .sky-sm-logo {
+  display: block;
+  width: clamp(138px, 42vw, 180px);
+  line-height: 0;
+}
+
+.sky-staggered-menu .sky-sm-logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sky-staggered-menu[data-condensed] .sky-sm-logo {
+  color: var(--navy, #081727);
+}
+
+.sm-header-actions {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.sky-staggered-menu .sm-toggle {
+  display: inline-grid;
+  width: 48px;
+  min-height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 220ms ease;
+}
+
+.sky-staggered-menu .sm-toggle:hover {
+  background: #ffffff18;
+}
+
+.sky-staggered-menu[data-condensed] .sm-toggle:hover {
+  background: #0d131a0d;
+}
+
+.sky-staggered-menu[data-condensed] .sm-toggle {
+  color: var(--navy, #081727) !important;
+}
+
+.sky-staggered-menu[data-open] .sky-sm-logo,
+.sky-staggered-menu[data-open] .sm-toggle {
+  color: #fff !important;
+}
+
+.sky-staggered-menu .sm-toggle:focus-visible,
+.sky-staggered-menu a:focus-visible {
+  outline: 2px solid var(--sm-accent, #1651e0);
+  outline-offset: 4px;
+}
+
+.sky-staggered-menu .sm-icon {
+  position: relative;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+}
+
+.sky-staggered-menu .sm-icon-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 1.75px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.sky-staggered-menu .sm-icon-line-middle {
+  width: 15px;
+}
+
+.sky-staggered-menu .sm-prelayers {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  pointer-events: none;
+}
+
+.sky-staggered-menu .sm-prelayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sky-staggered-menu .staggered-menu-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: max(116px, 17svh) 8% max(36px, env(safe-area-inset-bottom));
+  background: var(--navy, #081727);
+  color: var(--white, #fff);
+  pointer-events: auto;
+  visibility: hidden;
+}
+
+.sky-staggered-menu .sm-panel-inner {
+  display: flex;
+  width: min(720px, 100%);
+  min-height: min-content;
+  flex: 1;
+  flex-direction: column;
+  align-self: center;
+}
+
+.sky-staggered-menu .sm-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: smItem;
+}
+
+.sky-staggered-menu .sm-panel-itemWrap {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #d7e1eb24;
+}
+
+.sky-staggered-menu .sm-panel-itemWrap:last-child {
+  border-bottom: 1px solid #d7e1eb24;
+}
+
+.sky-staggered-menu .sm-panel-item {
+  position: relative;
+  display: block;
+  min-height: clamp(68px, 12vh, 102px);
+  padding: 13px 46px 13px 0;
+  color: #f7f9fc;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: clamp(30px, 8vw, 58px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sky-staggered-menu .sm-panel-item::after {
+  position: absolute;
+  top: 20px;
+  right: 4px;
+  color: #7e9ab7;
+  content: "0" attr(data-index);
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.sky-staggered-menu .sm-panel-item:hover,
+.sky-staggered-menu .sm-panel-item[aria-current="location"] {
+  color: #73baff;
+}
+
+.sky-staggered-menu .sm-panel-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: clamp(32px, 8vh, 68px);
+}
+
+.sky-staggered-menu .sm-panel-whatsapp {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 16px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sky-staggered-menu .sm-panel-contact {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid var(--electric, #1651e0);
+  border-radius: 999px;
+  padding: 0 20px;
+  background: var(--electric, #1651e0);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sky-staggered-menu .sm-panel-contact:hover {
+  background: var(--electric, #1651e0);
+  color: #fff;
+  filter: none;
+}
+
+@media (max-width: 700px) {
+  .sky-staggered-menu .staggered-menu-panel {
+    padding-top: max(92px, 12svh);
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .sky-staggered-menu .sm-panel-item {
+    min-height: clamp(60px, 8.5vh, 80px);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: clamp(27px, 7.5vw, 34px);
+  }
+
+  .sky-staggered-menu .sm-panel-item::after {
+    top: 14px;
+  }
+
+  .sky-staggered-menu .sm-panel-bottom {
+    gap: 14px;
+    padding-top: clamp(18px, 4vh, 32px);
+  }
+}
+
+@media (max-width: 420px) {
+  .sky-staggered-menu .staggered-menu-header {
+    inset-inline: 5%;
+    width: 90%;
+  }
+  .sky-staggered-menu .staggered-menu-panel {
+    padding-inline: 7%;
+  }
+  .sky-staggered-menu .sm-panel-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-height: 680px) {
+  .sky-staggered-menu .staggered-menu-panel {
+    padding-top: 88px;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  .sky-staggered-menu .sm-panel-item {
+    min-height: clamp(48px, 10vh, 56px);
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: clamp(25px, 7.5vw, 34px);
+  }
+
+  .sky-staggered-menu .sm-panel-item::after {
+    top: 15px;
+    font-size: 9px;
+  }
+
+  .sky-staggered-menu .sm-panel-bottom {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .sky-staggered-menu .sm-panel-whatsapp,
+  .sky-staggered-menu .sm-panel-contact {
+    min-height: 42px;
+  }
+
+  .sky-staggered-menu .sm-panel-contact {
+    gap: 10px;
+    padding-inline: 14px;
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 680px) and (min-width: 361px) {
+  .sky-staggered-menu .sm-panel-bottom {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-staggered-menu .staggered-menu-header,
+  .sky-staggered-menu .sky-sm-logo,
+  .sky-staggered-menu .sm-toggle {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,2 @@
+# Sky Tech — Beyond Flight
+Midnight navy, cloud white, electric blue (`#1678DD`). Editorial typography, cinematic full-bleed scenes, quiet transparent navigation through the flight story, and a persistent contact route. The written Storyboard V2 remains the visual authority; Joby Aviation is a motion reference for the opening panel reveal and long scroll runway. Preserve Sky Tech's story, copy, aircraft, and palette rather than importing Joby's brand imagery. Separate approved Storyboard V2 images were not present; exact image-by-image approval remains blocked.

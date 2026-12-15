@@ -1,0 +1,696 @@
+.capabilities {
+  color: #f7f8fa;
+  background: #101820;
+}
+
+.aircraft {
+  min-width: 0;
+}
+
+.aircraftInfo {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 88px);
+  padding: clamp(76px, 8vw, 124px) max(6vw, calc((100vw - 1440px) / 2));
+  background: #101820;
+  color: #f7f8fa;
+}
+
+.aircraftInfoCopy {
+  max-width: 570px;
+}
+.aircraftInfoCopy h2,
+.helipadsHeading h2 {
+  margin: 0;
+  font-size: clamp(72px, 9vw, 128px);
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  line-height: 0.88;
+}
+.aircraftMake {
+  margin: 0 0 22px;
+  color: #8da3b5;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+.aircraftInfoCopy h2 {
+  color: #f7f8fa;
+}
+.aircraftGallery,
+.helipadGallery {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 420px;
+  overflow: hidden;
+  color: #f7f8fa;
+}
+.aircraftGallery :global(.aviation-image-rail),
+.helipadGallery :global(.aviation-image-rail) {
+  display: flex;
+  height: 100%;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 8%;
+  scroll-snap-type: x mandatory;
+  scroll-snap-stop: always;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: #8cb6ff88 transparent;
+}
+.aircraftGallery :global(.aviation-image-rail:active),
+.helipadGallery :global(.aviation-image-rail:active) {
+  cursor: grabbing;
+}
+.aircraftGallery :global(.aviation-image-slide),
+.helipadGallery :global(.aviation-image-slide) {
+  position: relative;
+  flex: 0 0 86%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  scroll-snap-align: center;
+  isolation: isolate;
+  opacity: 0.72;
+  filter: brightness(0.88);
+  transform: scale(0.94);
+  transition:
+    opacity 440ms ease,
+    filter 440ms ease,
+    transform 520ms cubic-bezier(0.22, 0.72, 0.18, 1);
+  will-change: transform, opacity;
+}
+.aircraftGallery :global(.aviation-image-slide.is-active),
+.helipadGallery :global(.aviation-image-slide.is-active) {
+  opacity: 1;
+  filter: brightness(1);
+  transform: scale(1);
+}
+.aircraftGallery :global(.aviation-image-slide img),
+.helipadGallery :global(.aviation-image-slide img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aircraftGallery :global(.aviation-image-slide figcaption),
+.helipadGallery :global(.aviation-image-slide figcaption) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 5px;
+  padding: 50px 20px 22px;
+  color: #fff;
+  background: linear-gradient(transparent, #081727d9);
+}
+.aircraftGallery :global(.aviation-image-slide strong),
+.helipadGallery :global(.aviation-image-slide strong) {
+  font-size: 17px;
+  font-weight: 500;
+}
+.aircraftGallery :global(.aviation-image-slide figcaption span),
+.helipadGallery :global(.aviation-image-slide figcaption span) {
+  font-size: 11px;
+  opacity: 0.78;
+}
+.aircraftGallery {
+  height: clamp(480px, 53vw, 680px);
+}
+.aircraftVariants {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: clamp(34px, 5vw, 68px);
+  padding: 19px 0;
+  border-top: 1px solid #ffffff40;
+  border-bottom: 1px solid #ffffff40;
+}
+.variantsLabel {
+  color: #718397;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+.aircraftVariants ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(22px, 4vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aircraftVariants li {
+  color: #f7f8fa;
+  font-size: clamp(14px, 1.4vw, 18px);
+  letter-spacing: -0.02em;
+}
+.aircraftNote {
+  max-width: 680px;
+  color: #b3c0ca;
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.7;
+}
+.aircraftNote {
+  margin: 12px 0 0;
+  color: #8da3b5;
+  font-size: 12px;
+}
+.textLink,
+.serviceCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ffffff55;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aircraftGallery :global(.aviation-image-slide),
+  .helipadGallery :global(.aviation-image-slide) {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+.textLink span,
+.serviceCta span {
+  color: #8cb6ff;
+  font-size: 16px;
+}
+
+.repairVisual {
+  position: relative;
+  height: min(78svh, 820px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #101820;
+}
+.repairImage {
+  width: 100%;
+  height: 100%;
+}
+.repairCaption {
+  position: absolute;
+  bottom: clamp(28px, 5vh, 58px);
+  left: max(6vw, calc((100vw - 1440px) / 2));
+  max-width: 460px;
+  color: #fff;
+  text-shadow: 0 2px 18px #0009;
+}
+.repairCaption span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+.repairCaption p {
+  margin: 12px 0 0;
+  font-size: clamp(22px, 3vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.helipads {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 92px);
+  padding: clamp(76px, 9vw, 132px) max(6vw, calc((100vw - 1440px) / 2));
+  background: #ffffff;
+  color: #121b24;
+}
+.helipadsHeading {
+  align-self: center;
+  min-width: 0;
+}
+.helipadsHeading h2 {
+  font-size: clamp(52px, 5.8vw, 82px);
+  letter-spacing: -0.075em;
+  line-height: 0.92;
+}
+.helipadsHeading h2 span {
+  color: #245bb8;
+}
+.serviceList {
+  align-self: stretch;
+}
+.helipadGallery {
+  height: clamp(420px, 38vw, 520px);
+  margin-top: 34px;
+  color: #121b24;
+}
+.serviceItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 0 22px 12px;
+  border-top: 1px solid #12202c30;
+  transition:
+    padding 220ms ease,
+    border-color 220ms ease;
+}
+.serviceItem:hover {
+  padding-left: 20px;
+  border-color: #245bb8;
+}
+.serviceItem > span {
+  color: #2760b8;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.serviceItem > span:last-child {
+  color: #617181;
+  font-size: 14px;
+}
+.serviceItem h3 {
+  margin: 0 0 6px;
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.serviceItem p {
+  margin: 0;
+  max-width: 480px;
+  color: #53616e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.serviceCta {
+  margin: 18px 0 0 12px;
+  border-color: #111a242e;
+}
+
+@media (max-width: 900px) {
+  .aircraftInfo,
+  .helipads {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .aircraftInfoCopy {
+    max-width: 650px;
+  }
+  .aircraftInfoCopy h2 {
+    font-size: clamp(76px, 12vw, 112px);
+  }
+  .aircraftGallery {
+    height: clamp(460px, 62vw, 560px);
+  }
+  .helipadsHeading h2 {
+    font-size: clamp(54px, 9vw, 72px);
+  }
+  .helipadGallery {
+    height: clamp(420px, 58vw, 500px);
+  }
+}
+
+@media (max-width: 600px) {
+  .aircraftInfo,
+  .helipads {
+    padding: 76px 22px;
+  }
+  .aircraftInfo {
+    gap: 30px;
+  }
+  .aircraftInfoCopy h2 {
+    font-size: clamp(72px, 20vw, 92px);
+  }
+  .aircraftMake {
+    margin-bottom: 17px;
+  }
+  .aircraftVariants {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 34px;
+  }
+  .aircraftVariants ul {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .aircraftGallery {
+    height: min(66svh, 500px);
+    min-height: 420px;
+  }
+  .repairVisual {
+    height: 68svh;
+    min-height: 480px;
+  }
+  .repairCaption {
+    left: 22px;
+  }
+  .repairCaption {
+    right: 22px;
+    bottom: 26px;
+  }
+  .helipads {
+    gap: 32px;
+  }
+  .helipadsHeading h2 {
+    font-size: clamp(48px, 13vw, 60px);
+  }
+  .helipadGallery {
+    height: min(58svh, 470px);
+    min-height: 420px;
+  }
+  .serviceItem {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    gap: 9px;
+    padding: 19px 0;
+  }
+  .serviceItem:hover {
+    padding-left: 6px;
+  }
+  .serviceCta {
+    margin-left: 0;
+  }
+}
+
+/* Static photo layouts keep all service information visible without a carousel. */
+.capabilities {
+  background: #fff;
+  color: #0d131a;
+}
+.aircraftInfo {
+  grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.28fr);
+  padding-block: clamp(72px, 8vw, 116px);
+  background: #101820;
+  color: #f7f8fa;
+}
+.aircraftMake {
+  margin: 0 0 18px;
+  color: #8da3b5;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.aircraftInfoCopy h2 {
+  color: #f7f8fa;
+  font-size: clamp(88px, 10vw, 144px);
+}
+.aircraftVariants {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 32px;
+  padding: 18px 0;
+  border-color: #ffffff40;
+}
+.variantsLabel {
+  margin: 0;
+  color: #f7f8fa;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.aircraftVariants li {
+  color: #f7f8fa;
+  font-size: 16px;
+}
+.aircraftNote {
+  margin-top: 20px;
+  color: #b3c0ca;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.textLink {
+  color: #f7f8fa;
+  border-color: #ffffff55;
+  font-size: 14px;
+}
+.textLink span {
+  color: #8cb6ff;
+}
+.aircraftMosaic {
+  display: grid;
+  height: clamp(480px, 49vw, 660px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.mosaicImage,
+.helipadImage {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #d7e1eb;
+}
+.mosaicImage img,
+.helipadImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mosaicLead {
+  grid-row: 1 / -1;
+}
+.aircraft {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.65fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 100px);
+  padding: clamp(72px, 8vw, 116px) 7%;
+  background: #fff;
+  color: #0d131a;
+}
+.repairCopy {
+  max-width: 480px;
+}
+.repairEyebrow {
+  margin: 0 0 18px;
+  color: #506477;
+  font-size: 16px;
+}
+.repairCopy h2 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.repairCopy > p:last-child {
+  margin: 20px 0 0;
+  color: #405568;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.repairVisual {
+  height: clamp(420px, 47vw, 620px);
+  min-height: 0;
+}
+.repairImage {
+  width: 100%;
+  height: 100%;
+}
+.helipads {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(72px, 8vw, 116px);
+}
+.helipadsHeading h2 {
+  color: #0d131a;
+}
+.helipadsHeading h2 span {
+  color: #0d131a;
+}
+.helipadMosaic {
+  display: grid;
+  height: clamp(360px, 32vw, 460px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+}
+.helipadLead {
+  grid-row: 1 / -1;
+}
+.serviceItem {
+  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: 16px;
+  padding: 20px 0;
+  border-color: #0d131a24;
+}
+.serviceItem:hover {
+  padding-left: 0;
+  border-color: #1651e0;
+}
+.serviceItem h3 {
+  font-size: 18px;
+}
+.serviceItem p {
+  max-width: 560px;
+  color: #405568;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.serviceItem > span:last-child {
+  color: #1651e0;
+  font-size: 18px;
+}
+.serviceCta {
+  margin-left: 0;
+  font-size: 14px;
+}
+
+.aircraftVariants {
+  grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1fr);
+}
+.aircraftNote {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .aircraftInfo,
+  .aircraft,
+  .helipads {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .aircraftInfoCopy {
+    max-width: 720px;
+  }
+  .aircraftMosaic {
+    height: min(64vw, 560px);
+  }
+  .repairCopy {
+    max-width: 680px;
+  }
+  .repairVisual {
+    height: min(64vw, 560px);
+  }
+  .helipadsHeading {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 28px;
+  }
+  .helipadMosaic {
+    height: 360px;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .aircraftInfo,
+  .aircraft,
+  .helipads {
+    padding: 64px 22px;
+  }
+  .aircraftInfoCopy h2 {
+    font-size: clamp(76px, 22vw, 108px);
+  }
+  .aircraftMosaic {
+    height: 390px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    gap: 8px;
+  }
+  .aircraft {
+    gap: 26px;
+  }
+  .repairVisual {
+    height: 380px;
+  }
+  .helipads {
+    gap: 30px;
+  }
+  .helipadsHeading {
+    display: block;
+  }
+  .helipadsHeading h2 {
+    font-size: clamp(48px, 13vw, 64px);
+  }
+  .helipadMosaic {
+    height: 320px;
+    margin-top: 24px;
+  }
+  .serviceItem h3 {
+    font-size: 17px;
+  }
+  .serviceItem p {
+    font-size: 16px;
+  }
+}
+
+/* Restore the motor service as a full-bleed image feature. */
+.aircraft {
+  display: block;
+  padding: 0;
+  background: #101820;
+  color: #f7f8fa;
+}
+.repairVisual {
+  position: relative;
+  height: min(78svh, 820px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #101820;
+}
+.repairShade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #07101ad1 0%, #07101a80 42%, transparent 78%),
+    linear-gradient(0deg, #07101a70 0%, transparent 48%);
+}
+.repairCopy {
+  position: absolute;
+  z-index: 2;
+  left: max(6vw, calc((100vw - 1440px) / 2));
+  bottom: clamp(36px, 8vh, 88px);
+  width: min(520px, 44vw);
+  max-width: 520px;
+  color: #fff;
+  text-shadow: 0 2px 20px #0007;
+}
+.repairEyebrow {
+  margin: 0 0 18px;
+  color: #d1e1f8;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.repairCopy h2 {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+.repairCopy > p:last-child {
+  margin: 20px 0 0;
+  color: #eef3fa;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .aircraft { padding: 0; }
+  .repairCopy { width: min(560px, 72vw); }
+}
+
+@media (max-width: 600px) {
+  .aircraft { padding: 0; }
+  .repairVisual { height: 74svh; min-height: 540px; }
+  .repairCopy {
+    left: 24px;
+    right: 24px;
+    bottom: 44px;
+    width: auto;
+  }
+  .repairCopy h2 { font-size: clamp(38px, 11vw, 54px); }
+  .repairEyebrow { margin-bottom: 14px; font-size: 12px; }
+  .repairCopy > p:last-child { margin-top: 16px; font-size: 15px; }
+  .repairShade {
+    background: linear-gradient(0deg, #07101aeb 0%, #07101a8a 42%, #07101a12 100%);
+  }
+}
