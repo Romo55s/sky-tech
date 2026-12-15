@@ -1,3 +1,5 @@
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon";
+
 export function CompanyEditorial() {
   return (
     <section
@@ -16,7 +18,7 @@ export function CompanyEditorial() {
         <p className="eyebrow">Sky Tech Helicopters</p>
         <h2 id="company-story-title">El cielo nunca fue el límite.</h2>
         <div className="company-story-actions">
-          <a className="landing-action" href="#capacidades">Ver capacidades ↗</a>
+          <a className="landing-action" href="#capacidades">Ver capacidades <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" /></a>
           <a className="landing-action" href="#contacto">Contactar a Sky Tech</a>
         </div>
       </div>

@@ -10,6 +10,7 @@ import {
 import type { CSSProperties } from "react"
 import Image from "next/image"
 import { gsap } from "gsap"
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon"
 import { WhatsAppLink } from "../WhatsAppLink"
 import "./StaggeredMenu.css"
 
@@ -327,7 +328,7 @@ export default function StaggeredMenu({
               className="sm-panel-contact landing-action"
               onClick={() => closeMenu()}
             >
-              Contactar a Sky Tech <span aria-hidden="true">↗</span>
+              Contactar a Sky Tech <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" />
             </a>
           </div>
         </div>

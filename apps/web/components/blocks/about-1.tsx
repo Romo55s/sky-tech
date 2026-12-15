@@ -5,6 +5,7 @@ import LogoLoop from "@/components/react-bits/logo-loop";
 import PrincipleCards from "@/components/react-bits/principle-cards";
 import StaggeredText from "@/components/react-bits/staggered-text";
 import styles from "./about-1.module.css";
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon";
 
 const CLIENTS = [
   { name: "Fiscalía General del Estado de San Luis Potosí", logo: "/brand/clients/fiscalia-san-luis.webp", width: 170 },
@@ -98,7 +99,7 @@ export default function About1() {
             </dl>
 
             <Link className={styles.textLink} href="/mantenimiento">
-              Conoce el servicio de mantenimiento <span aria-hidden="true">↗</span>
+              Conoce el servicio de mantenimiento <span aria-hidden="true"><ArrowUpRightIcon /></span>
             </Link>
           </div>
         </div>
@@ -113,7 +114,7 @@ export default function About1() {
               para operadores.
             </p>
             <Link className={styles.textLink} href="/contacto">
-              Habla con nuestro equipo <span aria-hidden="true">↗</span>
+              Habla con nuestro equipo <span aria-hidden="true"><ArrowUpRightIcon /></span>
             </Link>
           </div>
           <figure className={styles.hangarPhoto}>
@@ -143,7 +144,7 @@ export default function About1() {
             <h3>Helicopters <span>Valley</span></h3>
             <p className={styles.baseAddress}>Bosque Real · Huixquilucan, Estado de México</p>
             <Link href="/contacto" className={styles.baseLink}>
-              Coordina una visita <span aria-hidden="true">↗</span>
+              Coordina una visita <span aria-hidden="true"><ArrowUpRightIcon /></span>
             </Link>
           </div>
         </div>

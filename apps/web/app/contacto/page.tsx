@@ -4,6 +4,7 @@ import Contact6 from "@/components/blocks/contact-6"
 import TiltedCard from "@/components/TiltedCard"
 import StaggeredText from "@/components/react-bits/staggered-text"
 import { RequestCallForm } from "@/components/RequestCallForm"
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon"
 
 export const metadata = {
   title: "Contacto | Sky Tech Helicopters",
@@ -71,7 +72,7 @@ export default function ContactPage() {
                   Huixquilucan, Estado de México 52793
                 </address>
                 <a className="contact-route-map" href="https://maps.google.com/?q=Helipuerto+Helicopters+Valley+Bosque+Real+Huixquilucan" target="_blank" rel="noreferrer">
-                  Abrir ubicación en Google Maps <span aria-hidden="true">↗</span>
+                  Abrir ubicación en Google Maps <ArrowUpRightIcon />
                 </a>
               </dd>
             </div>

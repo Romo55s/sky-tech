@@ -1,3 +1,5 @@
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon";
+
 const serviceLinks = [
   {
     title: "Mantenimiento aeronáutico",
@@ -40,13 +42,13 @@ export function HomeServiceDirectory() {
             <div className="home-service-card-copy">
               <h3>{service.title}</h3>
               <p>{service.copy}</p>
-              <b aria-hidden="true">{service.action} ↗</b>
+              <b aria-hidden="true">{service.action} <ArrowUpRightIcon className="ml-1 inline-block h-5 w-5 shrink-0 align-middle" /></b>
             </div>
           </a>
         ))}
       </div>
       <a className="home-about-link" href="/acerca-de-nosotros">
-        Ver experiencia de Sky Tech <span aria-hidden="true">↗</span>
+        Ver experiencia de Sky Tech <ArrowUpRightIcon className="h-4 w-4 shrink-0" />
       </a>
     </section>
   )

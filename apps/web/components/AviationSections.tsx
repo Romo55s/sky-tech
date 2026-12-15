@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon"
 
 const capabilities = [
   {
@@ -91,7 +92,7 @@ export function ServiceStories() {
       <div className="stories-heading">
         <h2 id="stories-title">Alcances técnicos para cada frente.</h2>
         <a className="stories-link landing-action" href="#contacto">
-              Explorar servicios ↗
+              Explorar servicios <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" />
         </a>
       </div>
       <div className="proof-grid">
@@ -275,7 +276,7 @@ export function PartnerJourney() {
               <article className="capability-copy" key={item.category}>
                 <h3>{item.title}</h3>
                 <p>{item.copy}</p>
-                <a className="landing-action" href="#contacto">{item.action} ↗</a>
+                <a className="landing-action" href="#contacto">{item.action} <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" /></a>
               </article>
             ))}
             <div className="capability-progress-track" aria-hidden="true">
@@ -293,7 +294,7 @@ export function PartnerJourney() {
                 <div className="capability-mobile-copy">
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
-                  <a className="landing-action" href="#contacto">{item.action} ↗</a>
+                  <a className="landing-action" href="#contacto">{item.action} <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" /></a>
                 </div>
               </article>
             ))}

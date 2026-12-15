@@ -7,6 +7,7 @@ import { setActiveLenis } from "@/lib/lenisInstance"
 import { smoothScrollToId } from "@/lib/smoothScrollToId"
 import { FRAME_COUNT, scenes, framePath } from "./scenes"
 import NextImage from "next/image"
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon"
 
 export function CinematicJourney() {
   const root = useRef<HTMLDivElement>(null)
@@ -507,7 +508,7 @@ export function CinematicJourney() {
             )}
             {s.id === "welcome" && (
               <a href="#servicios" className="text-link landing-action">
-                Conoce Sky Tech ↗
+                Conoce Sky Tech <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" />
               </a>
             )}
             </section>

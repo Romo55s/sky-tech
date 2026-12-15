@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
 import gsap from "gsap"
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon"
 
 const loadCloudAtlas = () => import("@/components/react-bits/cloud-atlas")
 const CloudAtlas = dynamic(() => import("@/components/react-bits/cloud-atlas"), {
@@ -622,7 +623,7 @@ export function ExperienceHighlights() {
                 <h3>{slide.title}</h3>
                 <p>{slide.copy}</p>
                 <a className="text-link landing-action" href={slide.href}>
-                  {slide.link} ↗
+                  {slide.link} <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" />
                 </a>
               </article>
             ))}
@@ -634,7 +635,7 @@ export function ExperienceHighlights() {
                 <div className="experience-mobile-copy">
                   <h3>{slide.title}</h3>
                   <p>{slide.copy}</p>
-                  <a className="text-link landing-action" href={slide.href}>{slide.link} ↗</a>
+                  <a className="text-link landing-action" href={slide.href}>{slide.link} <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" /></a>
                 </div>
               </article>
             ))}
@@ -700,7 +701,7 @@ export function ExperienceHighlights() {
           )}
         </h3>
         <a className="experience-finale-link landing-action" href="#servicios">
-          Conoce nuestras capacidades <span aria-hidden="true">↗</span>
+          Conoce nuestras capacidades <span aria-hidden="true"><ArrowUpRightIcon /></span>
         </a>
       </div>
     </section>

@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react"
 import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon"
 
 export function OperationsMap() {
   const section = useRef<HTMLElement>(null)
@@ -94,7 +95,7 @@ export function OperationsMap() {
             rel="noreferrer"
             className="text-link landing-action"
           >
-            Abrir ubicación en Google Maps ↗
+            Abrir ubicación en Google Maps <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" />
           </a>
         </div>
       </aside>

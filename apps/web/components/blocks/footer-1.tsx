@@ -2,6 +2,7 @@
 // Adapted from licensed React Bits Pro Footer 1.
 import { motion, useReducedMotion } from "motion/react"
 import { ArrowUpRight, ArrowUp } from "lucide-react"
+import ArrowUpRightIcon from "@/components/ArrowUpRightIcon"
 import Image from "next/image"
 import { EmailLink } from "../EmailLink"
 import { WhatsAppLink } from "../WhatsAppLink"
@@ -69,7 +70,7 @@ export default function Footer1() {
       </motion.div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Sky Tech Helicopters</span>
-        <a className="landing-action" href="/contacto">Contactar a Sky Tech ↗</a>
+        <a className="landing-action" href="/contacto">Contactar a Sky Tech <ArrowUpRightIcon className="ml-1 inline-block h-4 w-4 shrink-0 align-middle" /></a>
       </div>
     </footer>
   )

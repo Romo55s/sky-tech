@@ -1,4 +1,5 @@
 import DepthImage from "./DepthImage"
+import ArrowUpRightIcon from "./ArrowUpRightIcon"
 import styles from "./AviationCapabilities.module.css"
 
 const repairImage = "/skytech/capability-engine.webp"
@@ -55,7 +56,7 @@ export function AviationCapabilities() {
             asesoría para compra-venta.
           </p>
           <a className={`${styles.textLink} landing-action`} href="#contacto">
-            Consultar mantenimiento <span>↗</span>
+            Consultar mantenimiento <span><ArrowUpRightIcon /></span>
           </a>
         </div>
         <div className={styles.aircraftMosaic} role="group" aria-label="Aeronaves y mantenimiento">
@@ -156,11 +157,11 @@ export function HelipadsManagement() {
               <h3>{title}</h3>
               <p>{copy}</p>
             </div>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true"><ArrowUpRightIcon /></span>
           </article>
         ))}
         <a className={`${styles.serviceCta} landing-action`} href="#contacto">
-          Consultar gestoría <span>↗</span>
+          Consultar gestoría <span><ArrowUpRightIcon /></span>
         </a>
       </div>
     </section>
